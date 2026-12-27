@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Control</title>
+    <link rel="stylesheet" href="first.css">
+    <script type="module" src="first.js?v=latest" defer></script>
+</head>
+<body>
+
+    <section id="loginSection">
+        <h2>Room Control Login</h2>
+        <input type="email" id="emailInput" placeholder="Email" required>
+        <input type="password" id="passwordInput" placeholder="Password" required>
+        <button id="loginButton" class="button">Login</button>
+        <p id="loginError" role="alert"></p>
+    </section>
+
+    <main id="dashboard" hidden>
+        <nav class="nav">
+            <ul class="nav-list">
+                <li><a href="first.html"><h2>Room</h2></a></li>
+                <li><a href="second.html"><h2>Desk</h2></a></li>
+                <button id="logoutButton" class="button">Logout</button>
+            </ul>
+        </nav>
+
+        <center>
+            <div class="center-div">
+                <h2>Computer status:</h2>
+                <h2 id="statusH">Disconnected!</h2>
+                <h2 id="lastOnlineH">Last online:</h2>
+            </div>
+            
+            <div class="center-div">
+                <h2>Firebase connectivity:</p>
+                <h2 id="firebaseStatusH">Checking...</h3>
+            </div>
+
+            <div class="center-div">
+                <button id="refreshButton" class="button">Refresh</button>
+                <button id="changeTestBooleanButton" class="button">Change Test Boolean</button>
+            </div>
+            <h1>Desk Control</h1>
+            <div class="center-div">
+                <button id="command1-button" class="button">Lock</button>
+                <button id="command2-button" class="button">Shutdown</button>
+            </div>
+
+            <h1>Room Control</h1>
+            <div class="center-div">
+                <button id="turnOnLightsButton" class="button">Turn on lights</button>
+                <button id="turnOffLightsButton" class="button">Turn off lights</button>    
+            </div>        
+            
+            <h1>Volume Control</h1>
+            <div class="center-div">
+                <button id="volumeIncreaseButton" class="button">Volume+</button>
+                <button id="volumeDecreaseButton" class="button">Volume-</button>
+                <button id="muteButton" class="button">Mute</button>
+                <button id="unmuteButton" class="button">UnMute</button>    
+
+            </div>  
+            <div class="center-div">  
+                <button id="loadAudioDevicesButton" class="button">Load Audio Devices</button> 
+                <label for="audioDevicesSelect"><h2>Choose an audio device:</h2></label>
+                <select id="audioDevicesSelect">
+                <option value=""><h2>-- Select an option --</h2></option>
+                </select>
+            </div>
+        </center>
+        <h1>abracadabra</h1>
+    </main>
+
+</body>
+</html>

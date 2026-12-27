@@ -1,0 +1,54 @@
+body{
+    background-color: rgba(109, 135, 150, 0.582);
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.h2 {
+    text-align: center;
+    margin-top: 1rem;
+}
+.nav {
+    background-color: rgba(0, 229, 255, 0.784);
+    display: flex;
+    justify-content: right;
+    padding: 1rem;
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+}
+
+.center-div {
+    margin-top: 1.5rem;
+    gap: 1rem;
+    display: flex;
+    justify-content: center;
+}
+
+
+.button {
+    background-color: #555555;
+    border: none;
+    border-radius: 0.5rem;
+    color: white;
+    padding: 1rem 2rem;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow:0 0.5rem 1rem 0 rgba(0,0,0,0.6)
+}
+
+.button:hover {
+    background-color: #777777;
+    box-shadow:0 0.5rem 1rem 0 rgba(0,0,0,0.6)
+}
