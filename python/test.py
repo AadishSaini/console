@@ -6,6 +6,7 @@ import threading
 from commands import commands
 import json
 from pathlib import Path
+import platform
 
 stop_event = threading.Event()
 commandsQueue = []
@@ -90,10 +91,13 @@ def getCommands():
         stop_event.wait(1)
 
 def processCommands():
-    import comtypes
+    isWindows = platform.system() == "Windows"
 
-    comtypes.CoInitialize()
+    if isWindows:
+        import comtypes
+        comtypes.CoInitialize()
 
+        
     try:
         while not stop_event.is_set():
 
@@ -131,7 +135,8 @@ def processCommands():
             stop_event.wait(0.2)
 
     finally:
-        comtypes.CoUninitialize()
+        if isWindows:
+            comtypes.CoUninitialize()
 
 def updateFirebaseStatus():
     while not stop_event.is_set():

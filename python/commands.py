@@ -1,8 +1,14 @@
 import ctypes
 from datetime import datetime
 import subprocess
-import pyautogui
-from mediaControl import volumeControl
+import platform
+import ctypes
+
+if platform.system() == "Windows":
+    from mediaControl import volumeControl
+
+elif platform.system() == "Linux":
+    from mediaControlsLinux import volumeControl
 
 class commands:
     def __init__(self, db):
@@ -28,11 +34,23 @@ class commands:
 
     def lock(self):
         print("Locking the computer...")
-        self.db.reference(f'computer/commands/{self.id}/status').set("completed")
+
+        if platform.system() == "Windows":
+            ctypes.windll.user32.LockWorkStation()
+
+        elif platform.system() == "Linux":
+            subprocess.run(
+                ["loginctl", "lock-session"],
+                check=True
+            )
+
         self.db.reference(
-            f'computer/commands/{self.id}'
+            f"computer/commands/{self.id}/status"
+        ).set("completed")
+
+        self.db.reference(
+            f"computer/commands/{self.id}"
         ).delete()
-        ctypes.windll.user32.LockWorkStation()
 
     def shutdown(self):
         print("Shutting down the computer...")
